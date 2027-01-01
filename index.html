@@ -22,66 +22,113 @@
         }
 
         body {
-            font-size: 1rem;
+            font-size: 15px;
             line-height: 1.65;
         }
 
-        .hero {
-            padding-block: 35px 30px;
+        /* Introduction and portrait */
+
+        #main > .hero {
+            display: grid;
+            grid-template-areas: none;
+            grid-template-columns: minmax(0, 1fr) 225px;
+            grid-template-rows: auto;
+            gap: 30px;
+            align-items: start;
+            padding-block: 25px 22px;
+        }
+
+        .hero > .hero-copy {
+            grid-column: 1;
+            grid-row: 1;
+            min-width: 0;
+        }
+
+        .hero > .portrait-layout {
+            grid-column: 2;
+            grid-row: 1;
+            width: 100%;
+            max-width: 225px;
+            align-self: start;
+            justify-self: end;
+            margin: 0 0 12px;
         }
 
         .hero h1 {
-            font-size: clamp(2rem, 4vw, 2.6rem);
+            font-size: 39px;
             line-height: 1.15;
+            margin: 0 0 14px;
+        }
+
+        .hero h1 span {
+            color: var(--blue);
         }
 
         .hero .hero-lead,
         .hero .hero-description {
-            font-size: 1.067rem;
+            max-width: 740px;
+            font-size: 15px;
             line-height: 1.65;
+            margin: 0 0 12px;
         }
 
-        .section {
-            padding-block: 24px 28px;
+        .hero .contact {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-top: 15px;
+        }
+
+        .contact a {
+            font-size: 12px;
+        }
+
+        /* General section layout */
+
+        #main > .section {
+            padding-block: 18px 22px;
+        }
+
+        .section-head {
+            padding-bottom: 10px;
+            gap: 18px;
         }
 
         .section h2 {
-            font-size: 1.6rem;
+            font-size: 25px;
             line-height: 1.25;
         }
 
-        .section h3 {
-            font-size: 1.2rem;
-            line-height: 1.4;
+        .section-head h2::after {
+            bottom: -13px;
+            width: 35px;
         }
 
-        .section p,
-        .news-list li {
-            font-size: 1rem;
-            line-height: 1.65;
+        .section h3 {
+            font-size: 21px;
+            line-height: 1.3;
+        }
+
+        .section p {
+            font-size: 15px;
+            line-height: 1.6;
         }
 
         .nav .nav-links a,
-        .contact a,
         .paper-link,
         .section-head > a,
         .read-link {
-            font-size: .9rem;
-        }
-
-        .news-list time,
-        .news-list .date,
-        .footer {
-            font-size: .85rem;
+            font-size: 13px;
         }
 
         /* Scrollable news */
 
         .news-scroll {
-            max-height: 240px;
+            max-height: 235px;
             overflow-y: auto;
-            padding-right: 18px;
-            margin-top: 12px;
+            padding-right: 15px;
+            margin-top: 8px;
             scrollbar-width: thin;
             scrollbar-color: #b8b8b8 transparent;
             scrollbar-gutter: stable;
@@ -98,21 +145,51 @@
 
         .news-scroll:focus-visible {
             outline: 1px solid var(--blue);
-            outline-offset: 5px;
+            outline-offset: 4px;
         }
 
         .news-scroll .news-list {
-            margin-bottom: 0;
+            margin: 0;
         }
 
         .news-list li {
-            padding: 9px 0;
+            padding: 8px 0;
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        .news-list li time,
+        .news-list li .date {
+            font-size: 11px;
         }
 
         /* Research */
 
+        .research-grid {
+            padding-top: 4px;
+        }
+
         .research-item {
-            padding: 16px 0;
+            padding: 14px 0;
+            align-items: start;
+            gap: 30px;
+        }
+
+        .research-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .research-item h3 {
+            margin-bottom: 8px;
+        }
+
+        .research-papers {
+            padding-left: 20px;
+        }
+
+        .paper-link {
+            margin: 3px 0 6px;
+            line-height: 1.45;
         }
 
         /* Writing, About and Miscellany */
@@ -120,7 +197,7 @@
         .compact-bottom {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 35px;
+            gap: 28px;
             align-items: start;
         }
 
@@ -131,16 +208,17 @@
 
         .compact-bottom p {
             font-size: 15px;
-            line-height: 1.65;
-            margin: 12px 0;
+            line-height: 1.6;
+            margin: 10px 0;
         }
 
-        .compact-bottom h2 a {
+        .compact-bottom .section-head h2 a {
+            font: inherit;
             color: inherit;
             text-decoration: none;
         }
 
-        .compact-bottom h2 a:hover {
+        .compact-bottom .section-head h2 a:hover {
             color: var(--blue);
         }
 
@@ -149,7 +227,7 @@
             font-size: 20px;
             font-weight: 500;
             line-height: 1.3;
-            margin: 12px 0 8px;
+            margin: 9px 0 6px;
         }
 
         .compact-bottom h3 a {
@@ -162,14 +240,14 @@
         }
 
         .compact-bottom .entry-date {
-            font: 12px var(--mono);
+            font: 11px var(--mono);
             color: var(--muted);
+            margin-top: 12px;
         }
 
         .compact-bottom .read-link {
             color: var(--blue);
-            font-family: var(--mono);
-            font-size: 12px;
+            font: 12px var(--mono);
             text-decoration: none;
         }
 
@@ -177,46 +255,103 @@
             text-decoration: underline;
         }
 
-        @media (max-width: 700px) {
-            .compact-bottom {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
+        .footer {
+            padding-block: 18px;
+            font-size: 11px;
         }
 
-        @media (max-width: 600px) {
-            .hero {
-                padding-block: 25px 20px;
+        /* Tablet */
+
+        @media (max-width: 900px) {
+
+            #main > .hero {
+                grid-template-columns: minmax(0, 1fr) 190px;
+                gap: 25px;
+            }
+
+            .hero > .portrait-layout {
+                max-width: 190px;
             }
 
             .hero h1 {
-                font-size: 2rem;
+                font-size: 34px;
             }
 
-            .hero .hero-lead,
-            .hero .hero-description {
-                font-size: 1rem;
+            .compact-bottom {
+                gap: 22px;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+
+            #main > .hero {
+                grid-template-columns: 1fr;
+                gap: 22px;
+                padding-block: 22px;
             }
 
-            .section {
-                padding-block: 20px 25px;
+            .hero > .hero-copy {
+                grid-column: 1;
+                grid-row: 1;
             }
+
+            .hero > .portrait-layout {
+                grid-column: 1;
+                grid-row: 2;
+                justify-self: center;
+                max-width: 180px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero h1 span {
+                font-size: inherit;
+                display: inline;
+                white-space: normal;
+            }
+
+            .compact-bottom {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+        }
+
+        @media (max-width: 650px) {
 
             .section h2 {
-                font-size: 1.5rem;
+                font-size: 24px;
             }
 
             .section h3 {
-                font-size: 1.15rem;
+                font-size: 20px;
+            }
+
+            .research-item {
+                display: block;
+                padding: 14px 0;
+            }
+
+            .research-papers {
+                padding-left: 0;
+                margin-top: 10px;
             }
 
             .news-scroll {
                 max-height: 250px;
-                padding-right: 10px;
+                padding-right: 8px;
+            }
+
+            .news-list li {
+                font-size: 14px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             html {
                 scroll-behavior: auto;
             }
@@ -231,6 +366,7 @@
     <!-- Navigation -->
 
     <header class="header">
+
         <nav class="wrap nav" aria-label="Main navigation">
 
             <a class="wordmark" href="/" aria-label="Home">
@@ -246,6 +382,7 @@
             </div>
 
         </nav>
+
     </header>
 
     <main id="main">
@@ -262,19 +399,16 @@
                     Hi! I'm a postdoctoral researcher in the
                     Natural Language Learning &amp; Generation
                     (NLLG) Lab at the
-                    <a href="https://www.utn.de/en/">
-                        University of Technology Nuremberg</a>.
+                    <a href="https://www.utn.de/en/">University of Technology Nuremberg</a>.
                 </p>
 
                 <p class="hero-description">
-                    I completed my PhD in Computational Linguistics
-                    at <a href="https://www.uni-saarland.de/en/">
-                        Saarland University</a>.
-                    My research focuses on how language models
-                    acquire, represent and use information, with
-                    a particular interest in knowledge attribution,
-                    interpretability and reliable evaluation,
-                    often in multilingual settings.
+                    I completed my PhD in Computational Linguistics at
+                    <a href="https://www.uni-saarland.de/en/">Saarland University</a>.
+                    My research focuses on how language models acquire,
+                    represent and use information, with a particular
+                    interest in knowledge attribution, interpretability
+                    and reliable evaluation, often in multilingual settings.
                 </p>
 
                 <div class="contact">
@@ -300,6 +434,7 @@
             </div>
 
             <figure class="portrait-layout">
+
                 <div class="portrait-frame">
 
                     <div class="portrait-fallback" aria-hidden="true">
@@ -314,6 +449,7 @@
                         onerror="this.style.display='none'">
 
                 </div>
+
             </figure>
 
         </section>
@@ -337,9 +473,10 @@
                         <time datetime="2027-01">Jan 2027</time>
                         <span>
                             Rediscovered my
-                            <a href="https://onthespoilageofmangopickle.blogspot.com/">
-                                old blog</a>
-                            after nearly sixteen years. A little relic from simpler times. I might pick up where I left off.
+                            <a href="https://onthespoilageofmangopickle.blogspot.com/">old blog</a>
+                            after nearly sixteen years. A little relic
+                            from simpler times. I might pick up where
+                            I left off.
                         </span>
                     </li>
 
@@ -347,8 +484,7 @@
                         <time datetime="2026-12">Dec 2026</time>
                         <span>
                             Wrote
-                            <a href="/writing/much-ado-about-research/">
-                                Much Ado About Research</a>,
+                            <a href="/writing/much-ado-about-research/">Much Ado About Research</a>,
                             a reflection on research and recognition.
                         </span>
                     </li>
@@ -367,11 +503,9 @@
                         <time datetime="2026-11">Nov 2026</time>
                         <span>
                             Presented
-                            <a href="/publications/#clever-hans">
-                                A Clever Hans Effect</a> (Findings)
-                            and
-                            <a href="/publications/#stereotypes">
-                                Tracing Stereotypes</a>
+                            <a href="/publications/#clever-hans">A Clever Hans Effect</a>
+                            (Findings) and
+                            <a href="/publications/#stereotypes">Tracing Stereotypes</a>
                             at EMNLP in Budapest.
                         </span>
                     </li>
@@ -380,8 +514,7 @@
                         <span class="date">2026</span>
                         <span>
                             Recognised as an Outstanding Reviewer at
-                            <a href="https://2026.emnlp.org/">
-                                EMNLP 2026</a>.
+                            <a href="https://2026.emnlp.org/">EMNLP 2026</a>.
                         </span>
                     </li>
 
@@ -389,9 +522,7 @@
                         <time datetime="2026-10">Oct 2026</time>
                         <span>
                             Preprint:
-                            <a href="https://arxiv.org/abs/2610.39060">
-                                Tracing the Influence of Retrieved
-                                Literature on Scientific Ideation in LLMs</a>.
+                            <a href="https://arxiv.org/abs/2610.39060">Tracing the Influence of Retrieved Literature on Scientific Ideation in LLMs</a>.
                         </span>
                     </li>
 
@@ -399,8 +530,7 @@
                         <time datetime="2026-10">Oct 2026</time>
                         <span>
                             New preprint:
-                            <a href="/publications/#fondueqa">
-                                FondueQA</a>.
+                            <a href="/publications/#fondueqa">FondueQA</a>.
                         </span>
                     </li>
 
@@ -408,8 +538,7 @@
                         <time datetime="2026-09">Sep 2026</time>
                         <span>
                             Contributed to the
-                            <a href="/publications/#ltb">
-                                Last Translation Benchmark</a>.
+                            <a href="/publications/#ltb">Last Translation Benchmark</a>.
                         </span>
                     </li>
 
@@ -417,8 +546,7 @@
                         <time datetime="2026-08">Aug 2026</time>
                         <span>
                             New preprint:
-                            <a href="/publications/#cultivar">
-                                Cultivar</a>.
+                            <a href="/publications/#cultivar">Cultivar</a>.
                         </span>
                     </li>
 
@@ -433,8 +561,7 @@
                         <time datetime="2026-07">Jul 2026</time>
                         <span>
                             Co-organised
-                            <a href="https://www.mellm.org/">
-                                MeLLM</a>,
+                            <a href="https://www.mellm.org/">MeLLM</a>,
                             the Workshop on Multilinguality in the
                             Era of Large Language Models at ACL.
                         </span>
@@ -451,21 +578,19 @@
                     <li>
                         <span class="date">2026</span>
                         <span>
-                            <a href="https://arxiv.org/abs/2510.18439">
-                                Grounding or Guessing?</a> at ICLR;
-                            <a href="https://aclanthology.org/2026.eacl-short.26/">
-                                When Flores Bloomz Wrong</a> at EACL;
-                            and
-                            <a href="https://aclanthology.org/2026.lrec-1.689/">
-                                PETra</a> at LREC.
+                            <a href="https://arxiv.org/abs/2510.18439">Grounding or Guessing?</a>
+                            at ICLR;
+                            <a href="https://aclanthology.org/2026.eacl-short.26/">When Flores Bloomz Wrong</a>
+                            at EACL; and
+                            <a href="https://aclanthology.org/2026.lrec-1.689/">PETra</a>
+                            at LREC.
                         </span>
                     </li>
 
                     <li>
                         <time datetime="2025-11">Nov 2025</time>
                         <span>
-                            <a href="https://aclanthology.org/2025.mrl-main.17/">
-                                TenseLoC</a>
+                            <a href="https://aclanthology.org/2025.mrl-main.17/">TenseLoC</a>
                             received the Best Paper Award at MRL 2025.
                         </span>
                     </li>
@@ -503,11 +628,10 @@
                         </h3>
 
                         <p>
-                            I investigate how language models
-                            acquire, represent and use information,
-                            tracing their behaviour to external
-                            evidence, learned knowledge, user context
-                            and internal mechanisms.
+                            I investigate how language models acquire,
+                            represent and use information, tracing their
+                            behaviour to external evidence, learned knowledge,
+                            user context and internal mechanisms.
                         </p>
 
                     </div>
@@ -551,12 +675,10 @@
                         <h3>Reliable evaluation</h3>
 
                         <p>
-                            I study how memorisation, benchmark
-                            contamination, shortcuts and other
-                            confounds affect model evaluation,
-                            and use controlled experiments to
-                            distinguish these effects from genuine
-                            capabilities.
+                            I study how memorisation, benchmark contamination,
+                            shortcuts and other confounds affect model evaluation,
+                            and use controlled experiments to distinguish these
+                            effects from genuine capabilities.
                         </p>
 
                     </div>
@@ -596,9 +718,7 @@
             <div id="writing">
 
                 <div class="section-head">
-                    <h2>
-                        <a href="/writing/">Writing</a>
-                    </h2>
+                    <h2><a href="/writing/">Writing</a></h2>
                 </div>
 
                 <p class="entry-date">
@@ -652,21 +772,17 @@
 
                 <p>
                     I used to write a rather different sort of
-                    thing <a href="https://onthespoilageofmangopickle.blogspot.com/">
-                        here</a>.
+                    thing <a href="https://onthespoilageofmangopickle.blogspot.com/">here</a>.
                     Recently rediscovered after nearly sixteen years.
                 </p>
 
                 <p>
                     I enjoy mathematics, travelling and old comics,
                     especially
-                    <a href="https://papercutz.com/series/asterix/">
-                        Astérix</a>
+                    <a href="https://papercutz.com/series/asterix/">Astérix</a>
                     and
-                    <a href="https://en.wikipedia.org/wiki/The_Timid_Soul">
-                        <em>The Timid Soul</em></a>.
-                    Recommendations for papers and comics are
-                    equally welcome.
+                    <a href="https://en.wikipedia.org/wiki/The_Timid_Soul"><em>The Timid Soul</em></a>.
+                    Recommendations for papers and comics are equally welcome.
                 </p>
 
             </div>
