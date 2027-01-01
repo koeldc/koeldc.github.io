@@ -12,9 +12,12 @@
 
     <link rel="canonical" href="https://koeldc.github.io/">
     <meta name="theme-color" content="#FFFFFF">
+
     <link rel="stylesheet" href="/assets/css/home.css">
 
     <style>
+
+        /* Typography */
 
         html {
             font-size: 15px;
@@ -56,8 +59,7 @@
         .contact a,
         .paper-link,
         .section-head > a,
-        .read-link,
-        summary {
+        .read-link {
             font-size: 0.9rem;
         }
 
@@ -68,6 +70,38 @@
             font-size: 0.85rem;
         }
 
+        /* Scrollable news */
+
+        .news-scroll {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 18px;
+            margin-top: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #b8b8b8 transparent;
+            scrollbar-gutter: stable;
+        }
+
+        .news-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .news-scroll::-webkit-scrollbar-thumb {
+            background: #b8b8b8;
+            border-radius: 5px;
+        }
+
+        .news-scroll:focus-visible {
+            outline: 1px solid var(--blue);
+            outline-offset: 5px;
+        }
+
+        .news-scroll .news-list {
+            margin-bottom: 0;
+        }
+
+        /* Writing */
+
         .writing-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -76,7 +110,7 @@
         }
 
         .writing-grid .essay-card {
-            min-height: 165px;
+            min-height: 175px;
             padding: 22px;
             gap: 16px;
         }
@@ -85,6 +119,14 @@
             font-size: 1.65rem;
             line-height: 1.2;
         }
+
+        .writing-category {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* Mobile */
 
         @media (max-width: 600px) {
 
@@ -103,6 +145,11 @@
 
             .section h3 {
                 font-size: 1.15rem;
+            }
+
+            .news-scroll {
+                max-height: 285px;
+                padding-right: 10px;
             }
 
             .writing-grid {
@@ -128,11 +175,17 @@
         </a>
 
         <div class="nav-links">
+
             <a href="/#news">News</a>
+
             <a href="/#research">Research</a>
+
             <a href="/publications/">Publications</a>
+
             <a href="/writing/">Writing</a>
+
             <a href="/#about">About</a>
+
         </div>
 
     </nav>
@@ -146,7 +199,11 @@
     <section class="wrap hero" aria-labelledby="hero-title">
 
         <div class="hero-heading">
-            <h1 id="hero-title">Koel <span>Dutta Chowdhury</span></h1>
+
+            <h1 id="hero-title">
+                Koel <span>Dutta Chowdhury</span>
+            </h1>
+
         </div>
 
         <div class="hero-intro">
@@ -173,9 +230,13 @@
                     Scholar ↗
                 </a>
 
-                <a href="https://github.com/koeldc">GitHub ↗</a>
+                <a href="https://github.com/koeldc">
+                    GitHub ↗
+                </a>
 
-                <a href="https://twitter.com/KoelDC">X ↗</a>
+                <a href="https://twitter.com/KoelDC">
+                    X ↗
+                </a>
 
                 <a href="mailto:koel.dutta.chowdhury@utn.de">
                     Email ↗
@@ -213,129 +274,166 @@
             <h2>News</h2>
         </div>
 
-        <ol class="news-list">
-
-            <li>
-                <time datetime="2027-01">Jan 2027</time>
-                <span>
-                    Delighted to rediscover my
-                    <a href="https://onthespoilageofmangopickle.blogspot.com/">
-                        old blog</a> after nearly 16 years.
-                    The digressions predate generative AI.
-                </span>
-            </li>
-
-            <li>
-                <time datetime="2026-12">Dec 2026</time>
-                <span>
-                    Wrote
-                    <a href="/writing/much-ado-about-research/">
-                        Much Ado About Research</a>,
-                    a reflection on research and recognition.
-                </span>
-            </li>
-
-            <li>
-                <span class="date">Nov–Dec 2026</span>
-                <span>
-                    An eventful ICLR rebuttal season,
-                    two unsuccessful submissions, and several
-                    experiments that would otherwise probably
-                    never have been conducted.
-                </span>
-            </li>
-
-            <li>
-                <time datetime="2026-11">Nov 2026</time>
-                <span>
-                    Presented
-                    <a href="/publications/#clever-hans">
-                        A Clever Hans Effect</a> (Findings) and
-                    <a href="/publications/#stereotypes">
-                        Tracing Stereotypes</a>
-                    at EMNLP in Budapest.
-                </span>
-            </li>
-
-            <li>
-                <span class="date">2026</span>
-                <span>
-                    Recognised as an Outstanding Reviewer at
-                    <a href="https://2026.emnlp.org/">EMNLP 2026</a>.
-                </span>
-            </li>
-
-            <li>
-                <time datetime="2026-10">Oct 2026</time>
-                <span>
-                    Preprint:
-                    <a href="https://arxiv.org/abs/2610.39060">
-                        Tracing the Influence of Retrieved Literature
-                        on Scientific Ideation in LLMs</a>.
-                </span>
-            </li>
-
-        </ol>
-
-        <details>
-
-            <summary>Earlier news</summary>
+        <div class="news-scroll"
+             tabindex="0"
+             role="region"
+             aria-label="Recent news">
 
             <ol class="news-list">
 
                 <li>
+
+                    <time datetime="2027-01">Jan 2027</time>
+
+                    <span>
+                        Rediscovered my
+                        <a href="https://onthespoilageofmangopickle.blogspot.com/">
+                            old blog</a> after nearly 16 years.
+                        All digressions were human-generated.
+                        I might just take it up again.
+                    </span>
+
+                </li>
+
+                <li>
+
+                    <time datetime="2026-12">Dec 2026</time>
+
+                    <span>
+                        Wrote
+                        <a href="/writing/much-ado-about-research/">
+                            Much Ado About Research</a>,
+                        a reflection on research and recognition.
+                    </span>
+
+                </li>
+
+                <li>
+
+                    <span class="date">Nov–Dec 2026</span>
+
+                    <span>
+                        ICLR season: a withdrawal, rejections,
+                        the occasional ghosting reviewer, and
+                        several experiments that might otherwise
+                        never have been conducted.
+                    </span>
+
+                </li>
+
+                <li>
+
+                    <time datetime="2026-11">Nov 2026</time>
+
+                    <span>
+                        Presented
+                        <a href="/publications/#clever-hans">
+                            A Clever Hans Effect</a> (Findings) and
+                        <a href="/publications/#stereotypes">
+                            Tracing Stereotypes</a>
+                        at EMNLP in Budapest.
+                    </span>
+
+                </li>
+
+                <li>
+
+                    <span class="date">2026</span>
+
+                    <span>
+                        Recognised as an Outstanding Reviewer at
+                        <a href="https://2026.emnlp.org/">
+                            EMNLP 2026</a>.
+                    </span>
+
+                </li>
+
+                <li>
+
                     <time datetime="2026-10">Oct 2026</time>
+
+                    <span>
+                        Preprint:
+                        <a href="https://arxiv.org/abs/2610.39060">
+                            Tracing the Influence of Retrieved Literature
+                            on Scientific Ideation in LLMs</a>.
+                    </span>
+
+                </li>
+
+                <li>
+
+                    <time datetime="2026-10">Oct 2026</time>
+
                     <span>
                         New preprint:
                         <a href="/publications/#fondueqa">
                             FondueQA</a>.
                     </span>
+
                 </li>
 
                 <li>
+
                     <time datetime="2026-09">Sep 2026</time>
+
                     <span>
                         Contributed to the
                         <a href="/publications/#ltb">
                             Last Translation Benchmark</a>.
                     </span>
+
                 </li>
 
                 <li>
+
                     <time datetime="2026-08">Aug 2026</time>
+
                     <span>
                         New preprint:
                         <a href="/publications/#cultivar">
                             Cultivar</a>.
                     </span>
+
                 </li>
 
                 <li>
+
                     <time datetime="2026-07">Jul 2026</time>
+
                     <span>
                         Joined UTN as a postdoctoral researcher in NLP.
                     </span>
+
                 </li>
 
                 <li>
+
                     <time datetime="2026-07">Jul 2026</time>
+
                     <span>
                         Co-organised
                         <a href="https://www.mellm.org/">MeLLM</a>
                         at ACL 2026.
                     </span>
+
                 </li>
 
                 <li>
+
                     <span class="date">2026</span>
+
                     <span>
                         Received Tinker Research Grants and
                         a Cohere Labs Catalyst Grant.
                     </span>
+
                 </li>
 
                 <li>
+
                     <span class="date">2026</span>
+
                     <span>
                         <a href="https://arxiv.org/abs/2510.18439">
                             Grounding or Guessing?</a> at ICLR;
@@ -344,20 +442,24 @@
                         <a href="https://aclanthology.org/2026.lrec-1.689/">
                             PETra</a> at LREC.
                     </span>
+
                 </li>
 
                 <li>
+
                     <time datetime="2025-11">Nov 2025</time>
+
                     <span>
                         <a href="https://aclanthology.org/2025.mrl-main.17/">
                             TenseLoC</a>
                         received the Best Paper Award at MRL 2025.
                     </span>
+
                 </li>
 
             </ol>
 
-        </details>
+        </div>
 
     </section>
 
@@ -370,7 +472,9 @@
 
             <h2 id="research-title">Research interests</h2>
 
-            <a href="/publications/">All publications ↗</a>
+            <a href="/publications/">
+                All publications ↗
+            </a>
 
         </div>
 
@@ -481,9 +585,9 @@
 
                 <div>
 
-                    <time datetime="2026-12-31">
-                        31 December 2026 · Academia
-                    </time>
+                    <span class="writing-category">
+                        Research &amp; academia
+                    </span>
 
                     <h3>
                         <a href="/writing/much-ado-about-research/">
@@ -495,6 +599,10 @@
                         Research, recognition and the less scientific
                         aspects of scientific life.
                     </p>
+
+                    <time datetime="2026-12-31">
+                        31 December 2026
+                    </time>
 
                 </div>
 
@@ -509,9 +617,9 @@
 
                 <div>
 
-                    <time datetime="2010">
-                        Since 2010 · Personal
-                    </time>
+                    <span class="writing-category">
+                        Personal writing
+                    </span>
 
                     <h3>
                         <a href="https://onthespoilageofmangopickle.blogspot.com/">
@@ -520,9 +628,13 @@
                     </h3>
 
                     <p>
-                        My pre-generative-AI ramblings,
-                        recently rediscovered.
+                        Miscellaneous observations, digressions
+                        and other matters of questionable importance.
                     </p>
+
+                    <time datetime="2010">
+                        Since 2010
+                    </time>
 
                 </div>
 
@@ -542,7 +654,9 @@
     <section class="wrap section" id="about">
 
         <div class="section-head">
+
             <h2>About</h2>
+
         </div>
 
         <div class="about-grid">
